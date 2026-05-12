@@ -1,4 +1,4 @@
-let productos = [// creo el array inicial
+let productos = [ // creo el array inicial
     "Mouse",
     "Teclado",
     "Monitor",
@@ -7,7 +7,7 @@ let productos = [// creo el array inicial
 
 
 
-function mostrarInventario() {// Se muestra el inventario
+function mostrarInventario() { // se muestra el inventario
 
     console.log("Inventario:");
 
@@ -18,7 +18,13 @@ function mostrarInventario() {// Se muestra el inventario
 }
 
 
-function agregarProducto(producto) {// se agregan los productos 
+function agregarProducto(producto) { // se agregan los productos
+
+    // evita duplicados
+    if (productos.indexOf(producto) !== -1) {
+        console.log(`Ese producto ya existe`);
+        return;
+    }
 
     productos.push(producto);
 
@@ -28,7 +34,7 @@ function agregarProducto(producto) {// se agregan los productos
 }
 
 
-function eliminarUltimoProducto() {// Se elimina el ultimo producto 
+function eliminarUltimoProducto() { // se elimina el ultimo producto
 
     let eliminado = productos.pop();
 
@@ -38,7 +44,7 @@ function eliminarUltimoProducto() {// Se elimina el ultimo producto
 }
 
 
-function reemplazarProducto(indice, nuevoProducto) {// se reemplazan los productos
+function reemplazarProducto(indice, nuevoProducto) { // se reemplazan los productos
 
     productos.splice(indice, 1, nuevoProducto);
 
@@ -48,7 +54,7 @@ function reemplazarProducto(indice, nuevoProducto) {// se reemplazan los product
 }
 
 
-function buscarProducto(producto) {// se buascan los productos
+function buscarProducto(producto) { // se buscan los productos
 
     let indice = productos.indexOf(producto);
 
@@ -61,7 +67,7 @@ function buscarProducto(producto) {// se buascan los productos
 }
 
 
-function ordenarProductos() {// se ordenan los productos 
+function ordenarProductos() { // se ordenan los productos
 
     productos.sort();
 
@@ -71,8 +77,23 @@ function ordenarProductos() {// se ordenan los productos
 }
 
 
-function mostrarCantidad() {// muestro la cantidad 
+function mostrarCantidad() { // muestro la cantidad
 
     console.log(`Cantidad total: ${productos.length} productos`);
 
 }
+
+
+// se muestra el inventario inicial
+
+mostrarInventario();
+
+
+// se piden los datos con prompt
+
+let nuevoProducto = prompt("Ingresa un nuevo producto:");
+agregarProducto(nuevoProducto);
+
+
+let productoBuscar = prompt("¿Qué producto deseas buscar?");
+buscarProducto(productoBuscar);
